@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#141d26">
+	<meta name="description" content="摄像头与录像机（NVR）的查看入口，以及隐私与存储策略说明。">
+	<link rel="shortcut icon" href="../favicon.ico">
+	<link rel="stylesheet" href="./page.css">
+	<title>监控系统 · Yang</title>
+	<script>
+		/* 这些页面可能被 wenjian/xt.html 的 iframe 嵌进去。
+		   iframe 里的相对路径会解析成 wenjian/pages/xxx，是 404；
+		   而且点「返回首页」只换右侧子页、左侧侧边框还留着。
+		   所以检测到自己是被嵌进去的，就让最外层窗口接管导航。 */
+		(function () {
+			var framed = false;
+			try { framed = window.top !== window.self; } catch (e) { framed = true; }
+			if (!framed) return;
+			function bind() {
+				var links = document.querySelectorAll('a.back, .foot a');
+				for (var i = 0; i < links.length; i++) {
+					links[i].addEventListener('click', function (ev) {
+						ev.preventDefault();
+						try { window.top.location.href = '../shouye.html'; }
+						catch (e) { window.open('../shouye.html', '_blank'); }
+					});
+				}
+			}
+			if (document.readyState === 'loading') {
+				document.addEventListener('DOMContentLoaded', bind);
+			} else {
+				bind();
+			}
+		})();
+	</script>
+
+</head>
+
+<body>
+	<header class="topbar">
+		<div class="topbar-inner">
+			<a class="back" href="../shouye.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5L5 8l4.5 4.5"/></svg><span>返回首页</span></a>
+			<nav class="crumb" aria-label="面包屑">
+				<span>首页</span><span class="sep">/</span><b>监控系统</b>
+			</nav>
+		</div>
+	</header>
+
+	<main class="page">
+		<div class="hero">
+			<div class="badge"><img src="../img/png/FaceTime.png" alt="" width="54" height="54"></div>
+			<div>
+				<h1>监控系统</h1>
+				<p>摄像头与录像机（NVR）的查看入口，以及隐私与存储策略说明。</p>
+				<div class="tagline"><span class="tag">实时预览</span><span class="tag">录像回放</span><span class="tag off">高敏感</span></div>
+			</div>
+		</div>
+
+		<div class="notice warn"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="7.2"/><path d="M10 9.2v4.1"/><circle cx="10" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg><p><b>监控画面属于高敏感数据。</b>摄像头与 NVR 必须隔离在独立 VLAN，禁止任何形式的公网直连或端口映射；外网查看请走 VPN。</p></div>
+		<section class="section"><h2>查看入口</h2><div class="grid"><div class="entry"><div class="row"><h3>NVR 网页端</h3></div><p class="desc">多画面预览与录像回放，需要账号登录。</p><span class="status"><span class="dot amber"></span>待填写内网地址</span></div><div class="entry"><div class="row"><h3>手机端（内网）</h3></div><p class="desc">在家时通过局域网 App 查看，不经过第三方云。</p><span class="status"><span class="dot amber"></span>仅内网</span></div><a class="entry" href="./files.html" target="_blank" rel="noopener noreferrer"><div class="row"><h3>录像归档目录</h3><svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M12 4H5.5M12 4v6.5"/></svg></div><p class="desc">定时导出的关键片段，存放在文件服务上。</p><code class="url">./files.html</code><span class="status"><span class="dot cyan"></span>站内页面</span></a></div></section><section class="section"><h2>部署安全基线</h2><div class="steps"><div class="step"><h4>先隔离网络</h4><p>摄像头与 NVR 接入独立 VLAN，只允许 NVR 出站，禁止摄像头主动外联。</p></div><div class="step"><h4>改掉默认凭据</h4><p>厂商默认口令是最大的漏洞来源，全部替换为独立强口令。</p></div><div class="step"><h4>关闭云服务</h4><p>出厂默认开启的 P2P / 云转发功能一律关闭，改走本地或 VPN。</p></div><div class="step"><h4>限制访问来源</h4><p>后台只允许固定内网网段访问，白名单之外直接拒绝。</p></div><div class="step"><h4>确认存储容量</h4><p>按码率估算：单路 2Mbps 录 30 天约 650GB，提前规划。</p></div></div></section><section class="section"><h2>隐私提示</h2><ul class="plain"><li>摄像头不要对准邻居门窗、公共走廊等涉及他人隐私的区域。</li><li>共享回放片段前，先确认画面中没有无关人员与敏感信息。</li><li>定期检查在线设备列表，发现陌生访问立即改口令并排查。</li></ul></section>
+	</main>
+
+	<footer class="foot">
+		Yang · 个人导航 &nbsp;·&nbsp; <a href="../shouye.html">返回首页</a>
+	</footer>
+</body>
+
+</html>

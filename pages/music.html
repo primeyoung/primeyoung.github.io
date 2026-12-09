@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#141d26">
+	<meta name="description" content="常听的歌单、本地曲库，以及几个可以安静写代码的背景音场景。">
+	<link rel="shortcut icon" href="../favicon.ico">
+	<link rel="stylesheet" href="./page.css">
+	<title>音乐 · Yang</title>
+	<script>
+		/* 这些页面可能被 wenjian/xt.html 的 iframe 嵌进去。
+		   iframe 里的相对路径会解析成 wenjian/pages/xxx，是 404；
+		   而且点「返回首页」只换右侧子页、左侧侧边框还留着。
+		   所以检测到自己是被嵌进去的，就让最外层窗口接管导航。 */
+		(function () {
+			var framed = false;
+			try { framed = window.top !== window.self; } catch (e) { framed = true; }
+			if (!framed) return;
+			function bind() {
+				var links = document.querySelectorAll('a.back, .foot a');
+				for (var i = 0; i < links.length; i++) {
+					links[i].addEventListener('click', function (ev) {
+						ev.preventDefault();
+						try { window.top.location.href = '../shouye.html'; }
+						catch (e) { window.open('../shouye.html', '_blank'); }
+					});
+				}
+			}
+			if (document.readyState === 'loading') {
+				document.addEventListener('DOMContentLoaded', bind);
+			} else {
+				bind();
+			}
+		})();
+	</script>
+
+</head>
+
+<body>
+	<header class="topbar">
+		<div class="topbar-inner">
+			<a class="back" href="../shouye.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5L5 8l4.5 4.5"/></svg><span>返回首页</span></a>
+			<nav class="crumb" aria-label="面包屑">
+				<span>首页</span><span class="sep">/</span><b>音乐</b>
+			</nav>
+		</div>
+	</header>
+
+	<main class="page">
+		<div class="hero">
+			<div class="badge"><img src="../img/png/Music.png" alt="" width="54" height="54"></div>
+			<div>
+				<h1>音乐</h1>
+				<p>常听的歌单、本地曲库，以及几个可以安静写代码的背景音场景。</p>
+				<div class="tagline"><span class="tag">在线曲库</span><span class="tag">本地播放</span><span class="tag on">无损</span></div>
+			</div>
+		</div>
+
+		<div class="notice"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="7.2"/><path d="M10 9.2v4.1"/><circle cx="10" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg><p>音乐版权属于各平台，此页只做跳转入口，不托管也不转存任何音频文件。</p></div>
+		<section class="section"><h2>在线平台</h2><div class="grid"><a class="entry" href="https://music.163.com" target="_blank" rel="noopener noreferrer"><div class="row"><h3>网易云音乐</h3><svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M12 4H5.5M12 4v6.5"/></svg></div><p class="desc">歌单最全，适合按场景找灵感。</p><code class="url">https://music.163.com</code><span class="status"><span class="dot cyan"></span>官方站点</span></a><a class="entry" href="https://y.qq.com" target="_blank" rel="noopener noreferrer"><div class="row"><h3>QQ 音乐</h3><svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M12 4H5.5M12 4v6.5"/></svg></div><p class="desc">曲库覆盖广，版权相对完整。</p><code class="url">https://y.qq.com</code><span class="status"><span class="dot cyan"></span>官方站点</span></a><a class="entry" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer"><div class="row"><h3>Spotify</h3><svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M12 4H5.5M12 4v6.5"/></svg></div><p class="desc">推荐算法与跨设备续播体验好。</p><code class="url">https://open.spotify.com</code><span class="status"><span class="dot cyan"></span>官方站点</span></a></div></section><section class="section"><h2>本地曲库</h2><div class="grid"><div class="entry"><div class="row"><h3>家庭 NAS 音乐库</h3></div><p class="desc">局域网内直连，无需外网带宽。</p><span class="status"><span class="dot amber"></span>待填写地址</span></div><div class="entry"><div class="row"><h3>本地播放器</h3></div><p class="desc">桌面端播放本地无损文件，支持独占输出。</p><span class="status"><span class="dot amber"></span>按需安装</span></div></div></section><section class="section"><h2>专注场景建议</h2><div class="table-wrap"><table><thead><tr><th>场景</th><th>类型</th><th>建议时长</th><th>说明</th></tr></thead><tbody><tr><td>写代码 / 调试</td><td>纯器乐、Lo-fi</td><td>60–90 分钟</td><td>有歌词会明显干扰阅读代码</td></tr><tr><td>读文档 / 学习</td><td>白噪音、雨声</td><td>25 分钟一轮</td><td>配合番茄钟效果更好</td></tr><tr><td>整理文件</td><td>轻电子</td><td>30 分钟</td><td>节奏稳定，适合机械性工作</td></tr></tbody></table></div></section>
+	</main>
+
+	<footer class="foot">
+		Yang · 个人导航 &nbsp;·&nbsp; <a href="../shouye.html">返回首页</a>
+	</footer>
+</body>
+
+</html>

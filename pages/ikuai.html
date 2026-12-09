@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#141d26">
+	<meta name="description" content="路由器厂商提供的云端管理平台，用于外网查看设备状态。">
+	<link rel="shortcut icon" href="../favicon.ico">
+	<link rel="stylesheet" href="./page.css">
+	<title>爱快云 · Yang</title>
+	<script>
+		/* 这些页面可能被 wenjian/xt.html 的 iframe 嵌进去。
+		   iframe 里的相对路径会解析成 wenjian/pages/xxx，是 404；
+		   而且点「返回首页」只换右侧子页、左侧侧边框还留着。
+		   所以检测到自己是被嵌进去的，就让最外层窗口接管导航。 */
+		(function () {
+			var framed = false;
+			try { framed = window.top !== window.self; } catch (e) { framed = true; }
+			if (!framed) return;
+			function bind() {
+				var links = document.querySelectorAll('a.back, .foot a');
+				for (var i = 0; i < links.length; i++) {
+					links[i].addEventListener('click', function (ev) {
+						ev.preventDefault();
+						try { window.top.location.href = '../shouye.html'; }
+						catch (e) { window.open('../shouye.html', '_blank'); }
+					});
+				}
+			}
+			if (document.readyState === 'loading') {
+				document.addEventListener('DOMContentLoaded', bind);
+			} else {
+				bind();
+			}
+		})();
+	</script>
+
+</head>
+
+<body>
+	<header class="topbar">
+		<div class="topbar-inner">
+			<a class="back" href="../shouye.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5L5 8l4.5 4.5"/></svg><span>返回首页</span></a>
+			<nav class="crumb" aria-label="面包屑">
+				<span>首页</span><span class="sep">/</span><b>爱快云</b>
+			</nav>
+		</div>
+	</header>
+
+	<main class="page">
+		<div class="hero">
+			<div class="badge"><img src="../img/png/iCloud-Drive.png" alt="" width="54" height="54"></div>
+			<div>
+				<h1>爱快云</h1>
+				<p>路由器厂商提供的云端管理平台，用于外网查看设备状态。</p>
+				<div class="tagline"><span class="tag">云端管理</span><span class="tag">设备告警</span><span class="tag local">内网专用</span></div>
+			</div>
+		</div>
+
+		<div class="notice"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="7.2"/><path d="M10 9.2v4.1"/><circle cx="10" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg><p>该入口属于<b>内网资源</b>：关掉首页右上角的「内网」开关后，这里列出的地址不可达。</p></div>
+		<section class="section"><h2>入口</h2><div class="grid"><a class="entry" href="https://yun.ikuai8.com" target="_blank" rel="noopener noreferrer"><div class="row"><h3>爱快云官网</h3><svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M12 4H5.5M12 4v6.5"/></svg></div><p class="desc">登录后在「网络管理」里查看所有设备。</p><code class="url">https://yun.ikuai8.com</code><span class="status"><span class="dot cyan"></span>官方站点</span></a><div class="entry"><div class="row"><h3>本地管理后台</h3></div><p class="desc">局域网内直接访问，不依赖厂商云端。</p><span class="status"><span class="dot amber"></span>待填写内网地址</span></div></div></section><section class="section"><h2>提醒设置建议</h2><div class="table-wrap"><table><thead><tr><th>事件</th><th>建议动作</th><th>原因</th></tr></thead><tbody><tr><td>设备离线</td><td>立即告警</td><td>可能是停电或线路故障</td></tr><tr><td>流量突增</td><td>每小时汇总</td><td>避免频繁打扰</td></tr><tr><td>固件更新</td><td>每周汇总</td><td>及时修补漏洞</td></tr></tbody></table></div></section>
+	</main>
+
+	<footer class="foot">
+		Yang · 个人导航 &nbsp;·&nbsp; <a href="../shouye.html">返回首页</a>
+	</footer>
+</body>
+
+</html>

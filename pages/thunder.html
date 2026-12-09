@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#141d26">
+	<meta name="description" content="远程下载入口与离线任务管理，负责把资源拉回本地。">
+	<link rel="shortcut icon" href="../favicon.ico">
+	<link rel="stylesheet" href="./page.css">
+	<title>迅雷 · Yang</title>
+	<script>
+		/* 这些页面可能被 wenjian/xt.html 的 iframe 嵌进去。
+		   iframe 里的相对路径会解析成 wenjian/pages/xxx，是 404；
+		   而且点「返回首页」只换右侧子页、左侧侧边框还留着。
+		   所以检测到自己是被嵌进去的，就让最外层窗口接管导航。 */
+		(function () {
+			var framed = false;
+			try { framed = window.top !== window.self; } catch (e) { framed = true; }
+			if (!framed) return;
+			function bind() {
+				var links = document.querySelectorAll('a.back, .foot a');
+				for (var i = 0; i < links.length; i++) {
+					links[i].addEventListener('click', function (ev) {
+						ev.preventDefault();
+						try { window.top.location.href = '../shouye.html'; }
+						catch (e) { window.open('../shouye.html', '_blank'); }
+					});
+				}
+			}
+			if (document.readyState === 'loading') {
+				document.addEventListener('DOMContentLoaded', bind);
+			} else {
+				bind();
+			}
+		})();
+	</script>
+
+</head>
+
+<body>
+	<header class="topbar">
+		<div class="topbar-inner">
+			<a class="back" href="../shouye.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5L5 8l4.5 4.5"/></svg><span>返回首页</span></a>
+			<nav class="crumb" aria-label="面包屑">
+				<span>首页</span><span class="sep">/</span><b>迅雷</b>
+			</nav>
+		</div>
+	</header>
+
+	<main class="page">
+		<div class="hero">
+			<div class="badge"><img src="../img/png/Thunder.png" alt="" width="54" height="54"></div>
+			<div>
+				<h1>迅雷</h1>
+				<p>远程下载入口与离线任务管理，负责把资源拉回本地。</p>
+				<div class="tagline"><span class="tag">远程下载</span><span class="tag">离线任务</span><span class="tag">限速管理</span></div>
+			</div>
+		</div>
+
+		<div class="notice warn"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="7.2"/><path d="M10 9.2v4.1"/><circle cx="10" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg><p>远程下载需绑定账号，<b>不要把账号密码或令牌写进仓库</b>。正确做法是在服务端存凭据，前端只做跳转。</p></div>
+		<section class="section"><h2>入口</h2><div class="grid"><div class="entry"><div class="row"><h3>迅雷远程下载面板</h3></div><p class="desc">添加任务、查看进度、管理已完成文件。</p><span class="status"><span class="dot amber"></span>待填写地址</span></div><a class="entry" href="https://pan.xunlei.com" target="_blank" rel="noopener noreferrer"><div class="row"><h3>迅雷网页版</h3><svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M12 4H5.5M12 4v6.5"/></svg></div><p class="desc">临时下载小文件时用，不需要装客户端。</p><code class="url">https://pan.xunlei.com</code><span class="status"><span class="dot cyan"></span>官方站点</span></a><a class="entry" href="../pages/files.html" target="_blank" rel="noopener noreferrer"><div class="row"><h3>下载完成后归档目录</h3><svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M12 4H5.5M12 4v6.5"/></svg></div><p class="desc">任务完成后自动移动到媒体库对应目录。</p><code class="url">../pages/files.html</code><span class="status"><span class="dot cyan"></span>见文件管理</span></a></div></section><section class="section"><h2>下载规范</h2><div class="steps"><div class="step"><h4>先判断来源</h4><p>优先选官方或已验证的分享，避免带捆绑安装包的可执行文件。</p></div><div class="step"><h4>限制带宽</h4><p>白天限速，避开视频会议与远程桌面时段，避免互相抢占。</p></div><div class="step"><h4>落盘位置</h4><p>系统盘只放临时文件，大文件一律落到数据盘 <code>/data/dl</code>。</p></div><div class="step"><h4>完成后处理</h4><p>校验哈希 → 移动到媒体库 → 清理临时目录，三步走完再删除任务。</p></div></div></section><section class="section"><h2>常见问题</h2><div class="table-wrap"><table><thead><tr><th>现象</th><th>可能原因</th><th>处理方式</th></tr></thead><tbody><tr><td>任务长期 0%</td><td>种子无做种 / 源站限流</td><td>换源；或改用离线下载</td></tr><tr><td>速度忽高忽低</td><td>路由器 QoS 抢占</td><td>在路由器上给下载机留出固定带宽</td></tr><tr><td>完成后文件损坏</td><td>硬盘坏道 / 断电</td><td>重新校验哈希，必要时换盘并做 SMART 检测</td></tr></tbody></table></div></section>
+	</main>
+
+	<footer class="foot">
+		Yang · 个人导航 &nbsp;·&nbsp; <a href="../shouye.html">返回首页</a>
+	</footer>
+</body>
+
+</html>

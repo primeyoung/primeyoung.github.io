@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#141d26">
+	<meta name="description" content="影视资料库与播放入口，按清晰度和体积分级存放。">
+	<link rel="shortcut icon" href="../favicon.ico">
+	<link rel="stylesheet" href="./page.css">
+	<title>视频 · Yang</title>
+	<script>
+		/* 这些页面可能被 wenjian/xt.html 的 iframe 嵌进去。
+		   iframe 里的相对路径会解析成 wenjian/pages/xxx，是 404；
+		   而且点「返回首页」只换右侧子页、左侧侧边框还留着。
+		   所以检测到自己是被嵌进去的，就让最外层窗口接管导航。 */
+		(function () {
+			var framed = false;
+			try { framed = window.top !== window.self; } catch (e) { framed = true; }
+			if (!framed) return;
+			function bind() {
+				var links = document.querySelectorAll('a.back, .foot a');
+				for (var i = 0; i < links.length; i++) {
+					links[i].addEventListener('click', function (ev) {
+						ev.preventDefault();
+						try { window.top.location.href = '../shouye.html'; }
+						catch (e) { window.open('../shouye.html', '_blank'); }
+					});
+				}
+			}
+			if (document.readyState === 'loading') {
+				document.addEventListener('DOMContentLoaded', bind);
+			} else {
+				bind();
+			}
+		})();
+	</script>
+
+</head>
+
+<body>
+	<header class="topbar">
+		<div class="topbar-inner">
+			<a class="back" href="../shouye.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5L5 8l4.5 4.5"/></svg><span>返回首页</span></a>
+			<nav class="crumb" aria-label="面包屑">
+				<span>首页</span><span class="sep">/</span><b>视频</b>
+			</nav>
+		</div>
+	</header>
+
+	<main class="page">
+		<div class="hero">
+			<div class="badge"><img src="../img/png/Videos.png" alt="" width="54" height="54"></div>
+			<div>
+				<h1>视频</h1>
+				<p>影视资料库与播放入口，按清晰度和体积分级存放。</p>
+				<div class="tagline"><span class="tag">1080p 为主</span><span class="tag on">硬解播放</span><span class="tag">字幕外挂</span></div>
+			</div>
+		</div>
+
+		<div class="notice"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="7.2"/><path d="M10 9.2v4.1"/><circle cx="10" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg><p>此页仅提供播放与整理入口。请在合法授权范围内使用影视资源。</p></div>
+		<section class="section"><h2>播放入口</h2><div class="grid"><div class="entry"><div class="row"><h3>影视库（NAS）</h3></div><p class="desc">通过 DLNA / SMB 在电视与电脑上直接播放。</p><span class="status"><span class="dot amber"></span>待填写地址</span></div><a class="entry" href="https://www.bilibili.com" target="_blank" rel="noopener noreferrer"><div class="row"><h3>在线视频平台</h3><svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M12 4H5.5M12 4v6.5"/></svg></div><p class="desc">追更与临时观看，不需要下载。</p><code class="url">https://www.bilibili.com</code><span class="status"><span class="dot cyan"></span>官方站点</span></a><a class="entry" href="https://subhd.tv" target="_blank" rel="noopener noreferrer"><div class="row"><h3>弹幕与字幕站</h3><svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M12 4H5.5M12 4v6.5"/></svg></div><p class="desc">下载外挂字幕，解决内嵌字幕翻译不理想的问题。</p><code class="url">https://subhd.tv</code><span class="status"><span class="dot cyan"></span>第三方站点</span></a></div></section><section class="section"><h2>转码与存储策略</h2><div class="table-wrap"><table><thead><tr><th>环节</th><th>做法</th><th>收益</th></tr></thead><tbody><tr><td>入库</td><td>统一转 H.264 / AAC 封装 MP4</td><td>几乎所有设备都能直接播</td></tr><tr><td>多设备</td><td>保留一份 720p 轻量版</td><td>手机与平板播放不卡顿</td></tr><tr><td>字幕</td><td>外挂 SRT，文件名与视频一致</td><td>可随时替换，不影响画面</td></tr><tr><td>清理</td><td>看完 90 天后归档到冷存储</td><td>主盘只放正在看的</td></tr></tbody></table></div></section>
+	</main>
+
+	<footer class="foot">
+		Yang · 个人导航 &nbsp;·&nbsp; <a href="../shouye.html">返回首页</a>
+	</footer>
+</body>
+
+</html>

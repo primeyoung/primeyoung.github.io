@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#141d26">
+	<meta name="description" content="个人文件的统一存放点：文档、备份、共享资料。">
+	<link rel="shortcut icon" href="../favicon.ico">
+	<link rel="stylesheet" href="./page.css">
+	<title>我的云盘 · Yang</title>
+	<script>
+		/* 这些页面可能被 wenjian/xt.html 的 iframe 嵌进去。
+		   iframe 里的相对路径会解析成 wenjian/pages/xxx，是 404；
+		   而且点「返回首页」只换右侧子页、左侧侧边框还留着。
+		   所以检测到自己是被嵌进去的，就让最外层窗口接管导航。 */
+		(function () {
+			var framed = false;
+			try { framed = window.top !== window.self; } catch (e) { framed = true; }
+			if (!framed) return;
+			function bind() {
+				var links = document.querySelectorAll('a.back, .foot a');
+				for (var i = 0; i < links.length; i++) {
+					links[i].addEventListener('click', function (ev) {
+						ev.preventDefault();
+						try { window.top.location.href = '../shouye.html'; }
+						catch (e) { window.open('../shouye.html', '_blank'); }
+					});
+				}
+			}
+			if (document.readyState === 'loading') {
+				document.addEventListener('DOMContentLoaded', bind);
+			} else {
+				bind();
+			}
+		})();
+	</script>
+
+</head>
+
+<body>
+	<header class="topbar">
+		<div class="topbar-inner">
+			<a class="back" href="../shouye.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5L5 8l4.5 4.5"/></svg><span>返回首页</span></a>
+			<nav class="crumb" aria-label="面包屑">
+				<span>首页</span><span class="sep">/</span><b>我的云盘</b>
+			</nav>
+		</div>
+	</header>
+
+	<main class="page">
+		<div class="hero">
+			<div class="badge"><img src="../img/png/iCloud-Drive.png" alt="" width="54" height="54"></div>
+			<div>
+				<h1>我的云盘</h1>
+				<p>个人文件的统一存放点：文档、备份、共享资料。</p>
+				<div class="tagline"><span class="tag">文件同步</span><span class="tag">版本保留</span><span class="tag">配额 2TB</span></div>
+			</div>
+		</div>
+
+		<div class="notice"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="7.2"/><path d="M10 9.2v4.1"/><circle cx="10" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg><p><b>这里是导航页，不承载文件内容。</b>云盘服务需要登录后才能访问，把地址写进来即可；仓库里不会存放任何账号凭据。</p></div>
+		<section class="section"><h2>常用入口</h2><div class="grid"><div class="entry"><div class="row"><h3>云盘网页版</h3></div><p class="desc">在浏览器里浏览、上传、分享文件。</p><span class="status"><span class="dot amber"></span>待填写地址</span></div><div class="entry"><div class="row"><h3>桌面同步客户端</h3></div><p class="desc">本机与云端双向同步，支持选择同步目录。</p><span class="status"><span class="dot amber"></span>待填写地址</span></div><div class="entry"><div class="row"><h3>共享链接管理</h3></div><p class="desc">查看自己发出的外链，及时回收过期分享。</p><span class="status"><span class="dot amber"></span>待填写地址</span></div></div></section><section class="section"><h2>目录约定</h2><div class="table-wrap"><table><thead><tr><th>目录</th><th>用途</th><th>保留策略</th></tr></thead><tbody><tr><td><code>/docs</code></td><td>合同、证件扫描件等长期留存材料</td><td>永久</td></tr><tr><td><code>/backup</code></td><td>系统与站点配置备份</td><td>保留最近 12 份</td></tr><tr><td><code>/media</code></td><td>照片与视频原始文件</td><td>永久，按年分目录</td></tr><tr><td><code>/tmp</code></td><td>临时中转，可随时清理</td><td>30 天自动清理</td></tr></tbody></table></div></section><section class="section"><h2>把地址接进来</h2><div class="steps"><div class="step"><h4>找到服务地址</h4><p>登录云盘后台，复制访问域名（通常是 https:// 开头）。</p></div><div class="step"><h4>替换占位链接</h4><p>在 <code>pages/cloud.html</code> 里把 <code>entry(...)</code> 的第三个参数填上真实地址。</p></div><div class="step"><h4>本地验证</h4><p>打开页面点一下卡片，确认新标签页能正常打开且未要求重新登录。</p></div></div></section>
+	</main>
+
+	<footer class="foot">
+		Yang · 个人导航 &nbsp;·&nbsp; <a href="../shouye.html">返回首页</a>
+	</footer>
+</body>
+
+</html>

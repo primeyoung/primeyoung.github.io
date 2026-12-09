@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#141d26">
+	<meta name="description" content="这是一个纯静态的个人导航站：没有后端、没有统计脚本、没有追踪。">
+	<link rel="shortcut icon" href="../favicon.ico">
+	<link rel="stylesheet" href="./page.css">
+	<title>关于本站 · Yang</title>
+	<script>
+		/* 这些页面可能被 wenjian/xt.html 的 iframe 嵌进去。
+		   iframe 里的相对路径会解析成 wenjian/pages/xxx，是 404；
+		   而且点「返回首页」只换右侧子页、左侧侧边框还留着。
+		   所以检测到自己是被嵌进去的，就让最外层窗口接管导航。 */
+		(function () {
+			var framed = false;
+			try { framed = window.top !== window.self; } catch (e) { framed = true; }
+			if (!framed) return;
+			function bind() {
+				var links = document.querySelectorAll('a.back, .foot a');
+				for (var i = 0; i < links.length; i++) {
+					links[i].addEventListener('click', function (ev) {
+						ev.preventDefault();
+						try { window.top.location.href = '../shouye.html'; }
+						catch (e) { window.open('../shouye.html', '_blank'); }
+					});
+				}
+			}
+			if (document.readyState === 'loading') {
+				document.addEventListener('DOMContentLoaded', bind);
+			} else {
+				bind();
+			}
+		})();
+	</script>
+
+</head>
+
+<body>
+	<header class="topbar">
+		<div class="topbar-inner">
+			<a class="back" href="../shouye.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5L5 8l4.5 4.5"/></svg><span>返回首页</span></a>
+			<nav class="crumb" aria-label="面包屑">
+				<span>首页</span><span class="sep">/</span><b>关于本站</b>
+			</nav>
+		</div>
+	</header>
+
+	<main class="page">
+		<div class="hero">
+			<div class="badge"><img src="../img/png/AppStore.png" alt="" width="54" height="54"></div>
+			<div>
+				<h1>关于本站</h1>
+				<p>这是一个纯静态的个人导航站：没有后端、没有统计脚本、没有追踪。</p>
+				<div class="tagline"><span class="tag on">静态站点</span><span class="tag on">零第三方脚本</span><span class="tag">GitHub Pages</span></div>
+			</div>
+		</div>
+
+		<div class="notice warn"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="7.2"/><path d="M10 9.2v4.1"/><circle cx="10" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg><p>本站所有页面都是静态 HTML/CSS/JS，可以直接部署到任意静态托管。因此<b>它不构成任何安全边界</b>——隐藏页面不等于保护资源。</p></div>
+		<section class="section"><h2>站点结构</h2><div class="table-wrap"><table><thead><tr><th>路径</th><th>作用</th><th>说明</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>入口页</td><td>霓虹流光边框 + 本地口令校验</td></tr><tr><td><code>shouye.html</code></td><td>导航主页</td><td>内网 / 外网两套入口，可切换</td></tr><tr><td><code>pages/*.html</code></td><td>功能说明页</td><td>首页每个图标对应一个独立页面</td></tr><tr><td><code>wenjian/</code></td><td>软件宝库</td><td>环形放射菜单，系统 / 文件 / 网络等分类</td></tr><tr><td><code>Web/</code></td><td>前端学习资料</td><td>练习模板、路线图、语法笔记</td></tr></tbody></table></div></section><section class="section"><h2>本次修复了什么</h2><ul class="plain"><li><b>特效全部失效</b>的原因：<code>css/style.css</code>、<code>css/styles2.css</code>、<code>js/index.js</code> 三个文件在提交时被企业加密软件（SafeNet / Esafenet）加密，浏览器读到的是二进制乱码，于是样式与脚本整体失效、内外网开关完全没反应。现已重写为纯文本。</li><li>去掉 780 行从未被使用的 Animate.css 关键帧，样式体积从 78KB 降到约 9KB。</li><li>去掉 Google Fonts 阻塞式 <code>@import</code>，内网 / 断网环境不再卡顿数秒。</li><li>移除遗留的百度统计脚本 <code>wenjian/js/hm.js</code> 及其引用。</li><li>修正失效图片路径 <code>./imag/png/Downloads.png</code> → <code>./img/png/Downloads.png</code>。</li><li>删除 <code>indexddd.html</code>（一份独立的表白互动页，与本站无关，且会干扰访问路径）。</li></ul></section><section class="section"><h2>访问控制该怎么真正做</h2><div id="access"></div><div class="steps"><div class="step"><h4>认清定位</h4><p>静态站点上任何「密码门」都可以被查看源码绕过。它的作用只是挡住随手点进来的人，不是安全措施。</p></div><div class="step"><h4>敏感内容不要放这里</h4><p>云盘、监控、文件服务的地址可以放；账号、令牌、内网明文口令绝对不要放。</p></div><div class="step"><h4>用服务端鉴权</h4><p>真正需要保护的服务，在反向代理层做 Basic Auth / OAuth，或只允许 VPN 网段访问。</p></div><div class="step"><h4>开源仓库即公开</h4><p>推到 GitHub 的内容要当作已经公开。历史提交里的密码即使删除也能从提交历史找回。</p></div><div class="step"><h4>内网资源只在内网可达</h4><p>首页的「内网」入口本质是同一份静态页面。真正的隔离靠网络层：内网域名只在内网 DNS 里解析。</p></div></div></section><section class="section"><h2>浏览器兼容</h2><div class="table-wrap"><table><thead><tr><th>特性</th><th>最低版本</th><th>降级行为</th></tr></thead><tbody><tr><td><code>backdrop-filter</code></td><td>Chrome 76 / Safari 9</td><td>顶栏退化为半透明纯色</td></tr><tr><td>CSS <code>gap</code>（flex）</td><td>Chrome 84 / Safari 14.1</td><td>图标间距略紧，布局不乱</td></tr><tr><td><code>crypto.subtle</code></td><td>全现代浏览器</td><td>非 HTTPS / 非 localhost 下不可用，会给出提示</td></tr><tr><td><code>prefers-reduced-motion</code></td><td>全现代浏览器</td><td>老浏览器忽略，动画照常</td></tr></tbody></table></div></section>
+	</main>
+
+	<footer class="foot">
+		Yang · 个人导航 &nbsp;·&nbsp; <a href="../shouye.html">返回首页</a>
+	</footer>
+</body>
+
+</html>

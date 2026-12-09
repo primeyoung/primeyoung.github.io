@@ -1,42 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 
 <head>
 	<meta charset="UTF-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#23242a">
+	<meta name="robots" content="noindex, nofollow">
 	<title>欢迎回家</title>
+	<link rel="shortcut icon" href="./favicon.ico">
 	<link rel="stylesheet" href="./css/styles2.css">
-	<script src="./js/index.js"></script>
 </head>
 
 <body>
 	<div class="box">
-		<span class="borderLine"></span>
-		<form action="./shouye.html">
+		<form id="loginForm" novalidate>
 			<h2>My Box</h2>
+
 			<div class="inputBox">
-				<input type="text" required="required" id="uname">
+				<input type="text" id="uname" name="uname" autocomplete="username" required>
 				<span>账号</span>
 				<i></i>
 			</div>
+
 			<div class="inputBox">
-				<input type="password" required="required" id="password">
+				<input type="password" id="password" name="password" autocomplete="current-password" required>
 				<span>密码</span>
 				<i></i>
 			</div>
+
 			<div class="links">
-				<a href="#">忘记密码？</a>
-				<a href="#">注册</a>
-			</div>
-			<input type="submit" value="登录" onclick="return checkuser()" />
-			<!--错误提示区-->
-			<div class="msg" style="display:none" id="msg">
-				<label style="color:red">用户或密码错误</label>
+				<a href="./pages/about.html#access">如何进入？</a>
+				<a href="./shouye.html">直接访问首页</a>
 			</div>
 
+			<input type="submit" value="登录">
+
+			<div class="msg" id="msg" style="display:none" role="alert">
+				<label>用户或密码错误</label>
+			</div>
 		</form>
 	</div>
+
+	<script src="./js/login.js" defer></script>
 </body>
 
 </html>

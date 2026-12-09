@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#141d26">
+	<meta name="description" content="家庭网络中枢：出口线路、DHCP、端口映射与限速策略。">
+	<link rel="shortcut icon" href="../favicon.ico">
+	<link rel="stylesheet" href="./page.css">
+	<title>管理路由器 · Yang</title>
+	<script>
+		/* 这些页面可能被 wenjian/xt.html 的 iframe 嵌进去。
+		   iframe 里的相对路径会解析成 wenjian/pages/xxx，是 404；
+		   而且点「返回首页」只换右侧子页、左侧侧边框还留着。
+		   所以检测到自己是被嵌进去的，就让最外层窗口接管导航。 */
+		(function () {
+			var framed = false;
+			try { framed = window.top !== window.self; } catch (e) { framed = true; }
+			if (!framed) return;
+			function bind() {
+				var links = document.querySelectorAll('a.back, .foot a');
+				for (var i = 0; i < links.length; i++) {
+					links[i].addEventListener('click', function (ev) {
+						ev.preventDefault();
+						try { window.top.location.href = '../shouye.html'; }
+						catch (e) { window.open('../shouye.html', '_blank'); }
+					});
+				}
+			}
+			if (document.readyState === 'loading') {
+				document.addEventListener('DOMContentLoaded', bind);
+			} else {
+				bind();
+			}
+		})();
+	</script>
+
+</head>
+
+<body>
+	<header class="topbar">
+		<div class="topbar-inner">
+			<a class="back" href="../shouye.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5L5 8l4.5 4.5"/></svg><span>返回首页</span></a>
+			<nav class="crumb" aria-label="面包屑">
+				<span>首页</span><span class="sep">/</span><b>管理路由器</b>
+			</nav>
+		</div>
+	</header>
+
+	<main class="page">
+		<div class="hero">
+			<div class="badge"><img src="../img/png/Podcats.png" alt="" width="54" height="54"></div>
+			<div>
+				<h1>管理路由器</h1>
+				<p>家庭网络中枢：出口线路、DHCP、端口映射与限速策略。</p>
+				<div class="tagline"><span class="tag">双出口</span><span class="tag">DHCP 保留</span><span class="tag off">端口映射</span></div>
+			</div>
+		</div>
+
+		<div class="notice warn"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="7.2"/><path d="M10 9.2v4.1"/><circle cx="10" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg><p><b>端口映射是内网安全的最大风险点。</b>每加一条映射，就等于在公网上开了一扇门。非必要不开；确需外网访问时优先走 VPN 或内网穿透并加二次鉴权。</p></div>
+		<section class="section"><h2>管理入口</h2><div class="grid"><div class="entry"><div class="row"><h3>路由器管理后台</h3></div><p class="desc">查看实时流量、线路状态与终端列表。</p><span class="status"><span class="dot amber"></span>仅在局域网内访问</span></div><a class="entry" href="./ikuai.html" target="_blank" rel="noopener noreferrer"><div class="row"><h3>爱快云平台</h3><svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M12 4H5.5M12 4v6.5"/></svg></div><p class="desc">在外网查看设备在线状态与告警。</p><code class="url">./ikuai.html</code><span class="status"><span class="dot cyan"></span>站内页面</span></a><div class="entry"><div class="row"><h3>交换机 / AP 管理</h3></div><p class="desc">无线信道、漫游与 VLAN 划分。</p><span class="status"><span class="dot amber"></span>待填写地址</span></div></div></section><section class="section"><h2>网络安全自查清单</h2><div class="steps"><div class="step"><h4>改掉默认口令</h4><p>管理后台的默认账号密码必须更换，且不要与其他站点复用。</p></div><div class="step"><h4>关闭远程管理</h4><p>除非确有必要，公网方向的 Web / SSH 管理全部关闭。</p></div><div class="step"><h4>收紧端口映射</h4><p>逐条复核现有映射，删掉已经不再使用的规则。</p></div><div class="step"><h4>隔离 IoT 设备</h4><p>摄像头、扫地机等设备单独 VLAN，与内网主机互通但隔离访问。</p></div><div class="step"><h4>定期更新固件</h4><p>路由固件漏洞是内网被入侵的常见入口，至少每季度检查一次。</p></div></div></section><section class="section"><h2>常见内网地址</h2><div class="table-wrap"><table><thead><tr><th>设备类型</th><th>默认网段</th><th>说明</th></tr></thead><tbody><tr><td>路由器</td><td><code>192.168.1.1</code></td><td>以实际配置为准，建议固定</td></tr><tr><td>NAS</td><td><code>192.168.1.10</code></td><td>在 DHCP 里做静态保留</td></tr><tr><td>下载机</td><td><code>192.168.1.11</code></td><td>与媒体库同盘，便于本地播放</td></tr><tr><td>监控 NVR</td><td><code>192.168.1.20</code></td><td>单独 VLAN，禁止外网直连</td></tr></tbody></table></div></section>
+	</main>
+
+	<footer class="foot">
+		Yang · 个人导航 &nbsp;·&nbsp; <a href="../shouye.html">返回首页</a>
+	</footer>
+</body>
+
+</html>

@@ -1,206 +1,226 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
-*
-{
+/* ============================================================
+   登录页样式 —— 霓虹流光边框
+   相比旧版的变化：
+   1. 去掉 Google Fonts 阻塞式 @import（内网/断网时会卡住 8 秒以上）
+   2. 流光边框 4 层合并为 1 层，动画元素从 4 个降到 2 个
+   3. 动画只跑 transform / opacity，交给 GPU 合成层
+   4. 系统字体栈，不再等外部字体下载
+   ============================================================ */
+
+*,
+*::before,
+*::after {
 	margin: 0;
 	padding: 0;
 	box-sizing: border-box;
-  font-family: 'Poppins', sans-serif;
 }
-body 
-{
+
+body {
 	display: flex;
 	justify-content: center;
 	align-items: center;
 	min-height: 100vh;
+	padding: 20px;
 	background: #23242a;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+		"Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+	-webkit-font-smoothing: antialiased;
 }
-.box 
-{
+
+.box {
 	position: relative;
 	width: 380px;
 	height: 420px;
 	background: #1c1c1c;
-	border-radius: 8px;
+	border-radius: 10px;
 	overflow: hidden;
+	isolation: isolate;
 }
-.box::before 
-{
+
+/* 流光边框：两个点对称旋转层，一青一粉 */
+.box::before,
+.box::after {
 	content: '';
 	position: absolute;
 	top: -50%;
 	left: -50%;
 	width: 380px;
 	height: 420px;
-	background: linear-gradient(0deg,transparent,transparent,#45f3ff,#45f3ff,#45f3ff);
-	z-index: 1;
 	transform-origin: bottom right;
-	animation: animate 6s linear infinite;
+	will-change: transform;
 }
-.box::after 
-{
-	content: '';
-	position: absolute;
-	top: -50%;
-	left: -50%;
-	width: 380px;
-	height: 420px;
-	background: linear-gradient(0deg,transparent,transparent,#45f3ff,#45f3ff,#45f3ff);
+
+.box::before {
+	background: linear-gradient(0deg, transparent, transparent, #45f3ff, #45f3ff, #45f3ff);
+	animation: spin 6s linear infinite;
 	z-index: 1;
-	transform-origin: bottom right;
-	animation: animate 6s linear infinite;
+}
+
+.box::after {
+	background: linear-gradient(0deg, transparent, transparent, #ff2770, #ff2770, #ff2770);
+	animation: spin 6s linear infinite;
 	animation-delay: -3s;
-}
-.borderLine
-{
-	position: absolute;
-	top: 0;
-	inset: 0;
-}
-.borderLine::before 
-{
-	content: '';
-	position: absolute;
-	top: -50%;
-	left: -50%;
-	width: 380px;
-	height: 420px;
-	background: linear-gradient(0deg,transparent,transparent,#ff2770,#ff2770,#ff2770);
 	z-index: 1;
-	transform-origin: bottom right;
-	animation: animate 6s linear infinite;
-	animation-delay: -1.5s;
 }
-.borderLine::after 
-{
-	content: '';
-	position: absolute;
-	top: -50%;
-	left: -50%;
-	width: 380px;
-	height: 420px;
-	background: linear-gradient(0deg,transparent,transparent,#ff2770,#ff2770,#ff2770);
-	z-index: 1;
-	transform-origin: bottom right;
-	animation: animate 6s linear infinite;
-	animation-delay: -4.5s;
-}
-@keyframes animate 
-{
-	0% 
-	{
-		transform: rotate(0deg);
-	}
-	100% 
-	{
+
+@keyframes spin {
+	to {
 		transform: rotate(360deg);
 	}
 }
-.box form 
-{
+
+.box form {
 	position: absolute;
 	inset: 4px;
-	background: #222;
-	padding: 50px 40px;
-	border-radius: 8px;
 	z-index: 2;
 	display: flex;
 	flex-direction: column;
+	padding: 48px 40px;
+	background: #222;
+	border-radius: 8px;
 }
-.box form h2 
-{
+
+.box form h2 {
+	margin-bottom: 4px;
 	color: #fff;
 	font-weight: 500;
+	font-size: 26px;
 	text-align: center;
-	letter-spacing: 0.1em;
+	letter-spacing: .1em;
 }
-.box form .inputBox 
-{
+
+.box form .inputBox {
 	position: relative;
 	width: 300px;
-	margin-top: 35px;
+	margin-top: 34px;
 }
-.box form .inputBox input 
-{
+
+.box form .inputBox input {
 	position: relative;
+	z-index: 10;
 	width: 100%;
 	padding: 20px 10px 10px;
-	background: transparent;
-	outline: none;
 	border: none;
+	outline: none;
+	background: transparent;
 	box-shadow: none;
-	color: #23242a;
+	color: #e8e8e8;
 	font-size: 1em;
-	letter-spacing: 0.05em;
-	transition: 0.5s;
-	z-index: 10;
+	letter-spacing: .05em;
+	transition: .3s;
 }
-.box form .inputBox span 
-{
+
+.box form .inputBox span {
 	position: absolute;
 	left: 0;
-	padding: 20px 0px 10px;
-	pointer-events: none;
+	padding: 20px 0 10px;
 	color: #8f8f8f;
 	font-size: 1em;
-	letter-spacing: 0.05em;
-	transition: 0.5s;
+	letter-spacing: .05em;
+	pointer-events: none;
+	transition: .3s;
 }
-.box form .inputBox input:valid ~ span,
-.box form .inputBox input:focus ~ span
-{
+
+.box form .inputBox input:valid~span,
+.box form .inputBox input:focus~span {
 	color: #fff;
-	font-size: 0.75em;
-	transform: translateY(-34px);
+	font-size: .75em;
+	transform: translateY(-32px);
 }
-.box form .inputBox i 
-{
+
+.box form .inputBox i {
 	position: absolute;
 	left: 0;
 	bottom: 0;
 	width: 100%;
 	height: 2px;
-	background: #fff;
-	border-radius: 4px;
 	overflow: hidden;
-	transition: 0.5s;
+	border-radius: 4px;
+	background: rgba(255, 255, 255, .25);
 	pointer-events: none;
+	transition: .3s;
 }
-.box form .inputBox input:valid ~ i,
-.box form .inputBox input:focus ~ i 
-{
-	height: 44px;
+
+.box form .inputBox input:valid~i,
+.box form .inputBox input:focus~i {
+	height: 42px;
+	background: rgba(69, 243, 255, .12);
 }
-.box form .links 
-{
+
+.box form .links {
 	display: flex;
 	justify-content: space-between;
 }
-.box form .links a 
-{
-	margin: 10px 0;
-	font-size: 0.75em;
+
+.box form .links a {
+	margin: 12px 0;
 	color: #8f8f8f;
+	font-size: .75em;
 	text-decoration: none;
+	transition: color .2s;
 }
-.box form .links a:hover, 
-.box form .links a:nth-child(2) 
-{
+
+.box form .links a:hover {
 	color: #fff;
 }
-.box form input[type="submit"]
-{
-	border: none;
-	outline: none;
-	padding: 9px 25px;
-	background: #fff;
-	cursor: pointer;
-	font-size: 0.9em;
-	border-radius: 4px;
-	font-weight: 600;
-	width: 100px;
+
+.box form input[type="submit"] {
+	width: 120px;
 	margin-top: 10px;
+	padding: 10px 25px;
+	border: none;
+	border-radius: 4px;
+	outline: none;
+	background: #fff;
+	color: #1c1c1c;
+	font-weight: 600;
+	font-size: .9em;
+	cursor: pointer;
+	transition: transform .15s, background .2s;
 }
-.box form input[type="submit"]:active 
-{
-	opacity: 0.8;
+
+.box form input[type="submit"]:hover {
+	background: #45f3ff;
+}
+
+.box form input[type="submit"]:active {
+	transform: scale(.96);
+	opacity: .85;
+}
+
+.msg {
+	margin-top: 14px;
+}
+
+.msg label {
+	color: #ff5c8a;
+	font-size: .82em;
+}
+
+@media (max-width: 440px) {
+	.box {
+		width: 100%;
+		max-width: 380px;
+	}
+
+	.box form {
+		padding: 40px 26px;
+	}
+
+	.box form .inputBox {
+		width: 100%;
+	}
+}
+
+/* 尊重系统「减少动态效果」设置 */
+@media (prefers-reduced-motion: reduce) {
+
+	.box::before,
+	.box::after {
+		animation: none;
+	}
+
+	* {
+		transition-duration: .01ms !important;
+	}
 }

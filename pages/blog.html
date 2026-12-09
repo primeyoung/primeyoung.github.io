@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#141d26">
+	<meta name="description" content="记录前端学习路线、随手写的笔记，以及一些折腾过程的复盘。">
+	<link rel="shortcut icon" href="../favicon.ico">
+	<link rel="stylesheet" href="./page.css">
+	<title>我的博客 · Yang</title>
+	<script>
+		/* 这些页面可能被 wenjian/xt.html 的 iframe 嵌进去。
+		   iframe 里的相对路径会解析成 wenjian/pages/xxx，是 404；
+		   而且点「返回首页」只换右侧子页、左侧侧边框还留着。
+		   所以检测到自己是被嵌进去的，就让最外层窗口接管导航。 */
+		(function () {
+			var framed = false;
+			try { framed = window.top !== window.self; } catch (e) { framed = true; }
+			if (!framed) return;
+			function bind() {
+				var links = document.querySelectorAll('a.back, .foot a');
+				for (var i = 0; i < links.length; i++) {
+					links[i].addEventListener('click', function (ev) {
+						ev.preventDefault();
+						try { window.top.location.href = '../shouye.html'; }
+						catch (e) { window.open('../shouye.html', '_blank'); }
+					});
+				}
+			}
+			if (document.readyState === 'loading') {
+				document.addEventListener('DOMContentLoaded', bind);
+			} else {
+				bind();
+			}
+		})();
+	</script>
+
+</head>
+
+<body>
+	<header class="topbar">
+		<div class="topbar-inner">
+			<a class="back" href="../shouye.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5L5 8l4.5 4.5"/></svg><span>返回首页</span></a>
+			<nav class="crumb" aria-label="面包屑">
+				<span>首页</span><span class="sep">/</span><b>我的博客</b>
+			</nav>
+		</div>
+	</header>
+
+	<main class="page">
+		<div class="hero">
+			<div class="badge"><img src="../img/png/AppStore.png" alt="" width="54" height="54"></div>
+			<div>
+				<h1>我的博客</h1>
+				<p>记录前端学习路线、随手写的笔记，以及一些折腾过程的复盘。</p>
+				<div class="tagline"><span class="tag">随笔</span><span class="tag">前端</span><span class="tag">工程化</span></div>
+			</div>
+		</div>
+
+		<div class="notice"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="7.2"/><path d="M10 9.2v4.1"/><circle cx="10" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg><p>博客正文仍在整理中。下方列出的是已经可以直接打开的板块；还没写完的会明确标注「待补」，不会用空链接占位。</p></div>
+		<section class="section"><h2>已开放板块</h2><div class="grid"><a class="entry" href="../Web/前端完整路线/路线图.md" target="_blank" rel="noopener noreferrer"><div class="row"><h3>前端学习路线</h3><svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M12 4H5.5M12 4v6.5"/></svg></div><p class="desc">从 HTML/CSS 到框架与工程化的完整学习顺序，含每个阶段的验收标准。</p><code class="url">../Web/前端完整路线/路线图.md</code><span class="status"><span class="dot cyan"></span>已整理</span></a><a class="entry" href="../Web/HTML+CSS解析/标签合集.md" target="_blank" rel="noopener noreferrer"><div class="row"><h3>HTML / CSS 解析笔记</h3><svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M12 4H5.5M12 4v6.5"/></svg></div><p class="desc">标签合集、语法与选择器速查，适合边写边查。</p><code class="url">../Web/HTML+CSS解析/标签合集.md</code><span class="status"><span class="dot cyan"></span>已整理</span></a><a class="entry" href="../Web/HTML&&CSS练习模板/A1.注册表单html/index.html" target="_blank" rel="noopener noreferrer"><div class="row"><h3>HTML &amp; CSS 练习模板</h3><svg class="arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12L12 4M12 4H5.5M12 4v6.5"/></svg></div><p class="desc">20 组由易到难的手写练习，从注册表单到响应式布局。</p><code class="url">../Web/HTML&&CSS练习模板/A1.注册表单html/index.html</code><span class="status"><span class="dot cyan"></span>可直接运行</span></a></div></section><section class="section"><h2>待补板块</h2><div class="grid"><div class="entry"><div class="row"><h3>JavaScript 专题</h3></div><p class="desc">事件循环、闭包、原型链、异步编程的成体系梳理。</p><span class="status"><span class="dot amber"></span>规划中</span></div><div class="entry"><div class="row"><h3>React / Vue 对比</h3></div><p class="desc">同一个需求在两套框架下的实现差异与取舍。</p><span class="status"><span class="dot amber"></span>规划中</span></div><div class="entry"><div class="row"><h3>TypeScript 实践</h3></div><p class="desc">类型体操之外，真正影响可维护性的那部分用法。</p><span class="status"><span class="dot amber"></span>规划中</span></div></div></section><section class="section"><h2>写作原则</h2><ul class="plain"><li>宁可标注未完，也不留 <code>href="#"</code> 的假链接。</li><li>每篇笔记要有可运行的最小示例，而不是只贴代码片段。</li><li>踩坑复盘必须写清「当时以为是什么 / 实际是什么 / 怎么定位到的」。</li></ul></section>
+	</main>
+
+	<footer class="foot">
+		Yang · 个人导航 &nbsp;·&nbsp; <a href="../shouye.html">返回首页</a>
+	</footer>
+</body>
+
+</html>

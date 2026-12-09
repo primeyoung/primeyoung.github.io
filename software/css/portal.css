@@ -1,0 +1,417 @@
+/* ============================================================
+   软件门户 · 样式
+   ------------------------------------------------------------
+   替代原来的 wenjian/（Vue + jQuery + Bootstrap 三层框架撑起
+   几个静态页）。这里只用原生 CSS，没有运行时依赖。
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+li,
+figure,
+input {
+	margin: 0;
+	padding: 0;
+}
+
+ul,
+li {
+	list-style: none;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+img {
+	border: 0;
+	vertical-align: middle;
+	max-width: 100%;
+}
+
+:root {
+	--ink: #eef4f8;
+	--dim: #a9b8c6;
+	--mute: #75859a;
+	--line: rgba(255, 255, 255, .11);
+	--card: rgba(255, 255, 255, .052);
+	--card-hi: rgba(255, 255, 255, .095);
+	--cyan: #45f3ff;
+	--pink: #ff2770;
+	--green: #7fc6a6;
+	--amber: #f5b942;
+	--r: 15px;
+	--maxw: 1140px;
+}
+
+body {
+	min-height: 100vh;
+	background-color: #121b24;
+	background-image:
+		radial-gradient(ellipse at 10% -6%, rgba(69, 243, 255, .15), transparent 52%),
+		radial-gradient(ellipse at 94% 102%, rgba(255, 39, 112, .13), transparent 55%),
+		linear-gradient(180deg, #16202a 0%, #101820 100%);
+	color: var(--ink);
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+		"Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+	font-size: 15px;
+	line-height: 1.68;
+	-webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 顶栏 ---------- */
+.top {
+	position: sticky;
+	top: 0;
+	z-index: 20;
+	border-bottom: 1px solid var(--line);
+	background: rgba(16, 24, 32, .82);
+	backdrop-filter: blur(14px);
+	-webkit-backdrop-filter: blur(14px);
+}
+
+.top-in {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	max-width: var(--maxw);
+	margin: 0 auto;
+	padding: 11px 22px;
+}
+
+.back {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	flex: 0 0 auto;
+	padding: 6px 14px 6px 11px;
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	color: var(--dim);
+	font-size: 13px;
+	transition: color .2s, border-color .2s, transform .2s;
+}
+
+.back:hover {
+	border-color: rgba(69, 243, 255, .55);
+	color: var(--cyan);
+	transform: translateX(-2px);
+}
+
+.back svg {
+	width: 14px;
+	height: 14px;
+}
+
+.brand {
+	display: flex;
+	align-items: baseline;
+	gap: 9px;
+	min-width: 0;
+}
+
+.brand b {
+	font-size: 16px;
+	font-weight: 600;
+	letter-spacing: .02em;
+}
+
+.brand span {
+	color: var(--mute);
+	font-size: 12.5px;
+}
+
+/* 搜索框 */
+.search {
+	position: relative;
+	margin-left: auto;
+	flex: 0 1 260px;
+}
+
+.search input {
+	width: 100%;
+	padding: 7px 14px 7px 34px;
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	outline: none;
+	background: rgba(255, 255, 255, .05);
+	color: var(--ink);
+	font-family: inherit;
+	font-size: 13px;
+	transition: border-color .2s, background .2s;
+}
+
+.search input::placeholder {
+	color: var(--mute);
+}
+
+.search input:focus {
+	border-color: rgba(69, 243, 255, .55);
+	background: rgba(69, 243, 255, .07);
+}
+
+.search svg {
+	position: absolute;
+	top: 50%;
+	left: 12px;
+	width: 14px;
+	height: 14px;
+	color: var(--mute);
+	transform: translateY(-50%);
+	pointer-events: none;
+}
+
+/* ---------- 主体 ---------- */
+.wrap {
+	max-width: var(--maxw);
+	margin: 0 auto;
+	padding: 34px 22px 80px;
+}
+
+.hero {
+	padding-bottom: 24px;
+}
+
+.hero h1 {
+	font-size: clamp(24px, 3.6vw, 33px);
+	font-weight: 300;
+	letter-spacing: .02em;
+}
+
+.hero p {
+	margin-top: 6px;
+	color: var(--dim);
+	font-size: 14px;
+}
+
+/* ---------- 分类筛选 ---------- */
+.cats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 6px 0 26px;
+}
+
+.cat {
+	padding: 6px 15px;
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	background: rgba(255, 255, 255, .04);
+	color: var(--dim);
+	font-family: inherit;
+	font-size: 13px;
+	cursor: pointer;
+	transition: color .18s, border-color .18s, background .18s;
+}
+
+.cat:hover {
+	border-color: rgba(69, 243, 255, .45);
+	color: var(--cyan);
+}
+
+.cat[aria-pressed="true"] {
+	border-color: rgba(69, 243, 255, .7);
+	background: rgba(69, 243, 255, .14);
+	color: #dffbff;
+}
+
+.cat .n {
+	margin-left: 5px;
+	opacity: .62;
+	font-size: 11.5px;
+}
+
+/* ---------- 软件卡片 ---------- */
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+	gap: 14px;
+}
+
+.app {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 16px 17px 15px;
+	border: 1px solid var(--line);
+	border-radius: var(--r);
+	background: var(--card);
+	transition: border-color .2s, background .2s, transform .2s;
+}
+
+.app:hover {
+	border-color: rgba(69, 243, 255, .42);
+	background: var(--card-hi);
+	transform: translateY(-2px);
+}
+
+.app.is-hidden {
+	display: none;
+}
+
+.app-head {
+	display: flex;
+	align-items: flex-start;
+	gap: 11px;
+}
+
+.app-icon {
+	display: grid;
+	place-items: center;
+	flex: 0 0 auto;
+	width: 40px;
+	height: 40px;
+	border-radius: 11px;
+	background: rgba(255, 255, 255, .08);
+	color: var(--cyan);
+	font-size: 15px;
+	font-weight: 700;
+	letter-spacing: -.02em;
+}
+
+.app-name {
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+.app-cat {
+	color: var(--mute);
+	font-size: 12px;
+}
+
+.app-desc {
+	flex: 1;
+	color: var(--dim);
+	font-size: 13.2px;
+	line-height: 1.62;
+}
+
+.app-foot {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.tag {
+	padding: 2px 9px;
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	color: var(--mute);
+	font-size: 11.5px;
+}
+
+.tag.win {
+	border-color: rgba(69, 243, 255, .4);
+	color: var(--cyan);
+}
+
+.tag.oss {
+	border-color: rgba(127, 198, 166, .45);
+	color: var(--green);
+}
+
+.tag.paid {
+	border-color: rgba(245, 185, 66, .45);
+	color: var(--amber);
+}
+
+.app-go {
+	margin-left: auto;
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	color: var(--cyan);
+	font-size: 12.5px;
+	white-space: nowrap;
+}
+
+.app-go svg {
+	width: 13px;
+	height: 13px;
+	transition: transform .2s;
+}
+
+.app:hover .app-go svg {
+	transform: translate(2px, -2px);
+}
+
+.app-go.pending {
+	color: var(--amber);
+	cursor: default;
+}
+
+/* ---------- 空状态 ---------- */
+.empty {
+	padding: 60px 20px;
+	color: var(--mute);
+	font-size: 14px;
+	text-align: center;
+}
+
+.empty[hidden] {
+	display: none;
+}
+
+/* ---------- 页脚 ---------- */
+.foot {
+	padding: 26px 22px 40px;
+	border-top: 1px solid var(--line);
+	color: var(--mute);
+	font-size: 12.5px;
+	text-align: center;
+}
+
+.foot a {
+	color: var(--dim);
+	border-bottom: 1px solid transparent;
+}
+
+.foot a:hover {
+	color: var(--cyan);
+	border-bottom-color: rgba(69, 243, 255, .5);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 720px) {
+	.top-in {
+		flex-wrap: wrap;
+		gap: 10px;
+		padding: 10px 16px;
+	}
+
+	.search {
+		flex: 1 1 100%;
+		margin-left: 0;
+		order: 3;
+	}
+
+	.wrap {
+		padding: 26px 16px 60px;
+	}
+
+	.grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.app,
+	.app-go svg,
+	.back {
+		transition-duration: .01ms !important;
+	}
+}
